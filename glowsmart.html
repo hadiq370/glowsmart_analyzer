@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GlowSmart Analyzer - UIN Salatiga</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: linear-gradient(
+          180deg,
+          #e8f7f3 0%,
+          #f4fbf9 45%,
+          #e6f6f2 100%
+        );
+        min-height: 100vh;
+      }
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.92);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .animate-pop-in {
+        animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+    </style>
+  </head>
+  <body class="text-slate-800 antialiased flex flex-col min-h-screen">
+    <!-- Header -->
+    <header
+      id="mainHeader"
+      class="bg-white/95 backdrop-blur-sm border-b border-emerald-100 sticky top-0 z-30"
+    >
+      <div
+        class="max-w-md mx-auto px-4 py-3.5 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center shadow-sm shadow-emerald-200"
+          >
+            <span class="text-yellow-300 text-lg leading-none">✨</span>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-emerald-700 leading-tight">
+              GlowSmart Analyzer
+            </h1>
+            <p class="text-[11px] text-slate-500 font-medium">
+              UIN Salatiga • Pemrograman Dasar
+            </p>
+          </div>
+        </div>
+        <span
+          class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-100"
+        >
+          v1.0 Web App
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-md w-full mx-auto px-4 pt-6 pb-8 flex-grow">
+      <!-- HALAMAN 1: BERANDA -->
+      <section
+        id="pageBeranda"
+        class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-50/80 space-y-5"
+      >
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 leading-snug">
+            Selamat Datang di GlowSmart Analyzer
+          </h2>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            GlowSmart Analyzer adalah sistem rekomendasi produk perawatan kulit
+            yang dirancang berdasarkan jenis kelamin, tipe kulit, usia, dan
+            durasi aktivitas outdoor Anda. Dapatkan rekomendasi paket serta
+            contoh produk yang sesuai dengan kebutuhan kulit Anda.
+          </p>
+        </div>
+
+        <div
+          class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 space-y-2.5"
+        >
+          <h3 class="text-sm font-bold text-emerald-900">
+            Langkah Mudah Analisis
+          </h3>
+          <ol
+            class="text-xs text-slate-700 space-y-1.5 list-decimal list-inside leading-relaxed"
+          >
+            <li>Masukkan data diri seperti nama, usia, dan jenis kelamin.</li>
+            <li>
+              Pilih tipe kulit dan tentukan durasi aktivitas outdoor harian.
+            </li>
+            <li>
+              Dapatkan rekomendasi paket skincare, contoh produk, dan saran
+              khusus.
+            </li>
+          </ol>
+        </div>
+
+        <div class="space-y-3 pt-1">
+          <button
+            type="button"
+            onclick="pindahHalaman('analisis')"
+            class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-emerald-200 flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span>🔍</span>
+            <span>Mulai Analisis Kulit</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="pindahHalaman('riwayat')"
+            class="w-full py-3.5 px-5 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 active:scale-[0.99] text-emerald-800 font-semibold text-sm border border-emerald-200 flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span>📜</span>
+            <span
+              >Lihat Riwayat Analisis (<span id="jumlahRiwayatBeranda">0</span
+              >)</span
+            >
+          </button>
+        </div>
+      </section>
+
+      <!-- HALAMAN 2: FORM ANALISIS & HASIL -->
+      <div id="pageAnalisis" class="hidden">
+        <!-- Card 1: Formulir Input (Disembunyikan setelah analisis selesai) -->
+        <section
+          id="formSection"
+          class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-50/80"
+        >
+          <h2 class="text-xl font-bold text-slate-900">
+            Analisis Tipe Kulit Wajah
+          </h2>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            Masukkan informasi data diri dan kebiasaan harian Anda untuk
+            rekomendasi produk terbaik.
+          </p>
+
+          <form id="glowForm" class="mt-5 space-y-4">
+            <div>
+              <label
+                for="namaPengguna"
+                class="block text-xs font-bold text-slate-700 mb-1.5"
+                >Nama Lengkap</label
+              >
+              <input
+                type="text"
+                id="namaPengguna"
+                required
+                placeholder="Contoh: Ahmad Hadiq Siroja"
+                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition"
+              />
+            </div>
+
+            <div>
+              <label
+                for="usiaPengguna"
+                class="block text-xs font-bold text-slate-700 mb-1.5"
+                >Usia (Tahun)</label
+              >
+              <input
+                type="number"
+                id="usiaPengguna"
+                required
+                min="1"
+                max="120"
+                placeholder="Contoh: ± 18"
+                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition"
+              />
+            </div>
+
+            <div>
+              <label
+                for="genderPengguna"
+                class="block text-xs font-bold text-slate-700 mb-1.5"
+                >Jenis Kelamin (Gender)</label
+              >
+              <div class="relative">
+                <select
+                  id="genderPengguna"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 appearance-none focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition"
+                >
+                  <option value="" disabled selected>
+                    ~Pilih Jenis Kelamin Anda~
+                  </option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+                <div
+                  class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 9l-7 7-7-7"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="tipeKulit"
+                class="block text-xs font-bold text-slate-700 mb-1.5"
+                >Pilih Tipe Kulit</label
+              >
+              <div class="relative">
+                <select
+                  id="tipeKulit"
+                  required
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 appearance-none focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition"
+                >
+                  <option value="" disabled selected>
+                    ~Pilih Jenis Kulit Anda~
+                  </option>
+                  <option value="Berminyak">Berminyak</option>
+                  <option value="Kering">Kering</option>
+                  <option value="Sensitif">Sensitif</option>
+                  <option value="Normal">Normal</option>
+                </select>
+                <div
+                  class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-slate-500"
+                >
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 9l-7 7-7-7"
+                    ></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="durasiOutdoor"
+                class="block text-xs font-bold text-slate-700 mb-1.5"
+                >Durasi Aktivitas Outdoor (Jam/Hari)</label
+              >
+              <input
+                type="number"
+                id="durasiOutdoor"
+                required
+                step="0.1"
+                min="0"
+                max="24"
+                placeholder="Contoh: ± 4 jam"
+                class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition"
+              />
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-emerald-200 flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <span>🔍</span>
+                <span>Analisis Kulit Sekarang</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Card 2: Hasil Analisis (Muncul menggantikan form setelah analisis selesai) -->
+        <section id="resultSection" class="hidden space-y-5 mt-0">
+          <div
+            class="bg-[#0b4b38] text-white rounded-3xl p-6 shadow-lg shadow-emerald-900/10 space-y-4"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-500/40 text-[11px] font-bold tracking-wider uppercase text-emerald-200"
+              >
+                HASIL ANALISIS WAJAH
+              </span>
+              <span
+                id="resWaktu"
+                class="text-xs text-emerald-200/90 font-medium"
+              ></span>
+            </div>
+
+            <div>
+              <h3
+                id="resNamaUsia"
+                class="text-2xl font-bold tracking-tight"
+              ></h3>
+              <p id="resSubInfo" class="text-xs text-emerald-100/90 mt-1"></p>
+            </div>
+
+            <!-- Box Rekomendasi -->
+            <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+              <p class="text-xs font-semibold text-emerald-300 mb-1.5">
+                Rekomendasi Paket Skincare:
+              </p>
+              <p
+                id="resRekomendasi"
+                class="text-base font-bold leading-snug text-white"
+              ></p>
+            </div>
+
+            <!-- Box Contoh Produk Terkait -->
+            <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+              <p class="text-xs font-semibold text-emerald-300 mb-2">
+                Contoh Produk yang Cocok:
+              </p>
+              <ul
+                id="resProdukList"
+                class="space-y-1.5 text-sm text-emerald-50 list-disc list-inside"
+              ></ul>
+            </div>
+
+            <!-- Box Catatan Khusus -->
+            <div
+              class="p-4 rounded-2xl bg-[#073729] border border-emerald-500/20"
+            >
+              <p
+                class="text-xs font-semibold text-amber-300 flex items-center gap-1.5 mb-1.5"
+              >
+                <span></span>
+                <span>Catatan / Saran Khusus:</span>
+              </p>
+              <p
+                id="resCatatan"
+                class="text-sm text-emerald-50 leading-relaxed"
+              ></p>
+            </div>
+          </div>
+
+          <!-- Tombol Analisis Ulang -->
+          <button
+            type="button"
+            onclick="resetUntukAnalisisUlang()"
+            class="w-full py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-emerald-200 flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"
+              ></path>
+            </svg>
+            <span>Analisis Ulang</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- HALAMAN 3: RIWAYAT ANALISIS -->
+      <section
+        id="pageRiwayat"
+        class="hidden bg-white rounded-3xl p-6 shadow-sm border border-emerald-50/80"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span>📜</span>
+            <span>Riwayat Analisis</span>
+          </h2>
+          <button
+            id="btnHapusSemua"
+            type="button"
+            onclick="bukaModalHapusSemua()"
+            class="hidden text-xs font-semibold text-rose-500 hover:text-rose-600 transition cursor-pointer"
+          >
+            Hapus Semua
+          </button>
+        </div>
+
+        <div id="riwayatList" class="space-y-3">
+          <!-- Daftar riwayat dirender via JavaScript -->
+        </div>
+      </section>
+
+      <!-- HALAMAN 4: PENGATURAN -->
+      <section
+        id="pagePengaturan"
+        class="hidden bg-white rounded-3xl p-6 shadow-sm border border-emerald-50/80 space-y-5"
+      >
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <span>
+              <svg
+                xmlns="http://w3.org"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+                ></path>
+              </svg>
+            </span>
+            <span>Pengaturan Aplikasi</span>
+          </h2>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            Atur preferensi dan dapatkan informasi lengkap mengenai aplikasi
+            Anda.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <button
+            type="button"
+            onclick="bukaModalInfo('profil')"
+            class="w-full p-4 rounded-2xl bg-slate-50/90 hover:bg-emerald-50/70 active:scale-[0.99] border border-slate-100 hover:border-emerald-200 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div
+                class="w-10 h-10 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                  />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-slate-900 truncate">
+                  Profil Aplikasi
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">
+                  Informasi versi, identitas, dan tujuan aplikasi
+                </p>
+              </div>
+            </div>
+            <span class="text-slate-400 text-base shrink-0">›</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="bukaModalInfo('tentang')"
+            class="w-full p-4 rounded-2xl bg-slate-50/90 hover:bg-emerald-50/70 active:scale-[0.99] border border-slate-100 hover:border-emerald-200 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div
+                class="w-10 h-10 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-slate-900 truncate">
+                  Tentang Kami
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">
+                  Latar belakang proyek dan logika rekomendasi
+                </p>
+              </div>
+            </div>
+            <span class="text-slate-400 text-base shrink-0">›</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="bukaModalInfo('privasi')"
+            class="w-full p-4 rounded-2xl bg-slate-50/90 hover:bg-emerald-50/70 active:scale-[0.99] border border-slate-100 hover:border-emerald-200 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div
+                class="w-10 h-10 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                  />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-slate-900 truncate">
+                  Kebijakan Privasi
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">
+                  Penyimpanan data lokal menggunakan localStorage
+                </p>
+              </div>
+            </div>
+            <span class="text-slate-400 text-base shrink-0">›</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="bukaModalBagikan()"
+            class="w-full p-4 rounded-2xl bg-slate-50/90 hover:bg-emerald-50/70 active:scale-[0.99] border border-slate-100 hover:border-emerald-200 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div
+                class="w-10 h-10 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+                  />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-slate-900 truncate">
+                  Bagikan Aplikasi
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">
+                  Bagikan tautan atau info GlowSmart Analyzer
+                </p>
+              </div>
+            </div>
+            <span class="text-slate-400 text-base shrink-0">›</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="bukaModalSaran()"
+            class="w-full p-4 rounded-2xl bg-slate-50/90 hover:bg-emerald-50/70 active:scale-[0.99] border border-slate-100 hover:border-emerald-200 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div
+                class="w-10 h-10 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                  />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-slate-900 truncate">
+                  Beri Masukan / Saran
+                </p>
+                <p class="text-[11px] text-slate-500 truncate">
+                  Sampaikan catatan atau masukan pengembangan
+                </p>
+              </div>
+            </div>
+            <span class="text-slate-400 text-base shrink-0">›</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="bukaModalKeluar()"
+            class="w-full p-4 rounded-2xl bg-rose-50/60 hover:bg-rose-50 active:scale-[0.99] border border-rose-100 hover:border-rose-200 flex items-center justify-between gap-3 text-left transition cursor-pointer"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div
+                class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"
+              >
+                <svg
+                  class="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                  />
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-rose-600 truncate">
+                  Keluar dari Aplikasi
+                </p>
+                <p class="text-[11px] text-rose-500/80 truncate">
+                  Kembali ke halaman utama atau tutup sesi
+                </p>
+              </div>
+            </div>
+            <span class="text-rose-400 text-base shrink-0">›</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-md w-full mx-auto px-4 pt-3 pb-20 text-center">
+      <p class="text-xs text-slate-400 leading-relaxed">
+        GlowSmart Analyzer • Tugas UTS Pemrograman Dasar UIN Salatiga 2026
+      </p>
+    </footer>
+
+    <!-- Bottom Navigation Bar -->
+    <nav
+      class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-sm border-t border-emerald-100"
+    >
+      <div class="max-w-md mx-auto grid grid-cols-4">
+        <button
+          type="button"
+          id="navBeranda"
+          onclick="pindahHalaman('beranda')"
+          class="py-2.5 flex flex-col items-center justify-center gap-0.5 text-emerald-600 border-t-2 border-emerald-600 font-bold text-[11px] transition cursor-pointer"
+        >
+          <span class="text-base leading-none">🏠</span>
+          <span>Beranda</span>
+        </button>
+        <button
+          type="button"
+          id="navAnalisis"
+          onclick="pindahHalaman('analisis')"
+          class="py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-emerald-600 border-t-2 border-transparent font-medium text-[11px] transition cursor-pointer"
+        >
+          <span class="text-base leading-none">✨</span>
+          <span>Analisis</span>
+        </button>
+        <button
+          type="button"
+          id="navRiwayat"
+          onclick="pindahHalaman('riwayat')"
+          class="py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-emerald-600 border-t-2 border-transparent font-medium text-[11px] transition cursor-pointer"
+        >
+          <span class="text-base leading-none">📜</span>
+          <span>Riwayat</span>
+        </button>
+        <button
+          type="button"
+          id="navPengaturan"
+          onclick="pindahHalaman('pengaturan')"
+          class="py-2.5 flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-emerald-600 border-t-2 border-transparent font-medium text-[11px] transition cursor-pointer"
+        >
+          <span class="h-4 flex items-center justify-center leading-none">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l-.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
+              ></path>
+            </svg>
+          </span>
+          <span>Pengaturan</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Pop-up Modal Pemberitahuan Analisis Selesai -->
+    <div
+      id="modalSelesai"
+      onclick="tutupModalSelesai()"
+      class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 transition-opacity"
+    >
+      <div
+        onclick="event.stopPropagation()"
+        class="bg-white rounded-3xl max-w-sm w-full p-7 text-center shadow-2xl border border-emerald-50 transform transition-all"
+      >
+        <div
+          class="relative mx-auto w-16 h-16 mb-4 flex items-center justify-center"
+        >
+          <span class="absolute -top-1 -right-1 text-amber-400 text-lg"
+            >✨</span
+          >
+          <span class="absolute bottom-0 -left-1 text-amber-300 text-sm"
+            >✦</span
+          >
+          <div
+            class="w-14 h-14 rounded-2xl bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30"
+          >
+            <svg
+              class="w-8 h-8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M5 13l4 4L19 7"
+              />
+            </svg>
+          </div>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-2">Analisis Selesai</h3>
+        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+          Data kulit Anda berhasil dianalisis dan disimpan ke riwayat.
+        </p>
+        <button
+          type="button"
+          onclick="tutupModalSelesai()"
+          class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold py-3.5 px-6 rounded-2xl shadow-lg shadow-emerald-500/30 transition transform active:scale-[0.98]"
+        >
+          Lihat Hasil Analisis
+        </button>
+      </div>
+    </div>
+
+    <!-- POP-UP 2: Detail Riwayat Analisis -->
+    <div
+      id="modalDetail"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] px-4 overflow-y-auto py-6"
+      onclick="tutupModalJikaBackdrop(event, 'modalDetail')"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop-in my-auto"
+        onclick="event.stopPropagation()"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900">
+            Detail Riwayat Analisis
+          </h3>
+          <button
+            type="button"
+            onclick="tutupModalDetail()"
+            class="w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition cursor-pointer"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5 text-left mb-4">
+          <div>
+            <p
+              class="text-[11px] font-bold text-slate-400 uppercase tracking-wider"
+            >
+              Nama Lengkap
+            </p>
+            <p id="detNama" class="text-sm font-bold text-slate-800 mt-0.5"></p>
+          </div>
+          <div>
+            <p
+              class="text-[11px] font-bold text-slate-400 uppercase tracking-wider"
+            >
+              Usia & Gender
+            </p>
+            <p
+              id="detUsiaGender"
+              class="text-sm font-bold text-slate-800 mt-0.5"
+            ></p>
+          </div>
+          <div>
+            <p
+              class="text-[11px] font-bold text-slate-400 uppercase tracking-wider"
+            >
+              Tipe Kulit
+            </p>
+            <span
+              id="detKulit"
+              class="inline-block mt-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-100"
+            ></span>
+          </div>
+          <div>
+            <p
+              class="text-[11px] font-bold text-slate-400 uppercase tracking-wider"
+            >
+              Aktivitas Outdoor
+            </p>
+            <p
+              id="detOutdoor"
+              class="text-sm font-bold text-slate-800 mt-0.5"
+            ></p>
+          </div>
+        </div>
+
+        <p id="detWaktu" class="text-[11px] text-slate-400 mb-3"></p>
+
+        <!-- Kartu Hijau Tua Detail Paket -->
+        <div class="bg-[#0b4b38] text-white rounded-2xl p-4 space-y-3">
+          <div>
+            <p class="text-xs font-semibold text-emerald-300 mb-1">
+              Rekomendasi Paket Skincare:
+            </p>
+            <p id="detRekomendasi" class="text-sm font-bold leading-snug"></p>
+          </div>
+          <div class="pt-2.5 border-t border-emerald-600/40">
+            <p class="text-xs font-semibold text-emerald-300 mb-1.5">
+              Contoh Produk yang Cocok:
+            </p>
+            <ul
+              id="detProdukList"
+              class="space-y-1 text-xs text-emerald-50 list-disc list-inside"
+            ></ul>
+          </div>
+          <div class="pt-2.5 border-t border-emerald-600/40">
+            <p
+              class="text-xs font-semibold text-amber-300 flex items-center gap-1 mb-1"
+            >
+              <span></span>
+              <span>Catatan / Saran Khusus:</span>
+            </p>
+            <p
+              id="detCatatan"
+              class="text-xs text-emerald-50 leading-relaxed"
+            ></p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="tutupModalDetail()"
+          class="mt-5 w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-emerald-200 transition cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- POP-UP 3: Konfirmasi Hapus Satu Riwayat -->
+    <div
+      id="modalHapusItem"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] px-4"
+      onclick="tutupModalJikaBackdrop(event, 'modalHapusItem')"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-pop-in"
+        onclick="event.stopPropagation()"
+      >
+        <div
+          class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+            ></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Hapus Riwayat Ini?</h3>
+        <p
+          id="hapusItemDeskripsi"
+          class="text-xs text-slate-500 mt-1.5 leading-relaxed"
+        >
+          Data riwayat analisis ini akan dihapus secara permanen.
+        </p>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="tutupModalHapusItem()"
+            class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            onclick="konfirmasiHapusItem()"
+            class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs shadow-sm transition cursor-pointer"
+          >
+            Ya, Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- POP-UP 4: Konfirmasi Hapus Semua Riwayat -->
+    <div
+      id="modalHapusSemua"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] px-4"
+      onclick="tutupModalJikaBackdrop(event, 'modalHapusSemua')"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-pop-in"
+        onclick="event.stopPropagation()"
+      >
+        <div
+          class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+            ></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Hapus Semua Riwayat?</h3>
+        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+          Seluruh data riwayat analisis kulit yang tersimpan akan dihapus.
+        </p>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="tutupModalHapusSemua()"
+            class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            onclick="konfirmasiHapusSemua()"
+            class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs shadow-sm transition cursor-pointer"
+          >
+            Ya, Hapus
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- POP-UP 5: Informasi Pengaturan (Profil, Tentang Kami, Privasi, Saran) -->
+    <div
+      id="modalInfoPengaturan"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] px-4 overflow-y-auto py-6"
+      onclick="tutupModalJikaBackdrop(event, 'modalInfoPengaturan')"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop-in my-auto"
+        onclick="event.stopPropagation()"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <h3 id="infoJudul" class="text-lg font-bold text-slate-900">
+            Informasi Aplikasi
+          </h3>
+          <button
+            type="button"
+            onclick="tutupModalInfo()"
+            class="w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition cursor-pointer"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <div
+          id="infoIsi"
+          class="text-xs text-slate-600 leading-relaxed space-y-2.5 text-left"
+        ></div>
+
+        <button
+          type="button"
+          onclick="tutupModalInfo()"
+          class="mt-5 w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-emerald-200 transition cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- POP-UP BAGIKAN APLIKASI -->
+    <div
+      id="modalBagikan"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] px-4"
+      onclick="tutupModalJikaBackdrop(event, 'modalBagikan')"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-pop-in"
+        onclick="event.stopPropagation()"
+      >
+        <div class="flex justify-end">
+          <button
+            type="button"
+            onclick="tutupModalBagikan()"
+            class="w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition cursor-pointer"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <div
+          class="w-12 h-12 rounded-2xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center mx-auto -mt-2 mb-3"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+            />
+          </svg>
+        </div>
+
+        <h3 class="text-lg font-bold text-slate-900">Bagikan Aplikasi</h3>
+        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+          Ayo bagikan GlowSmart Analyzer ke teman-temanmu! Salin ajakan dan info
+          aplikasi atau bagikan langsung lewat perangkat.
+        </p>
+
+        <input
+          id="teksPratinjauBagikan"
+          type="text"
+          readonly
+          class="mt-4 w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-emerald-200 text-xs text-slate-700 focus:outline-none"
+        />
+
+        <div class="mt-4 space-y-2.5">
+          <button
+            type="button"
+            onclick="bagikanViaPerangkat()"
+            class="w-full py-3 px-4 rounded-xl bg-white hover:bg-emerald-50 active:scale-[0.99] text-emerald-700 font-semibold text-xs border border-emerald-600 transition cursor-pointer"
+          >
+            Bagikan via Perangkat
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="tutupModalBagikan()"
+          class="mt-5 w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-emerald-200 transition cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- POP-UP BERI MASUKAN / SARAN -->
+    <div
+      id="modalSaran"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] px-4 overflow-y-auto py-6"
+      onclick="tutupModalJikaBackdrop(event, 'modalSaran')"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-pop-in my-auto"
+        onclick="event.stopPropagation()"
+      >
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span
+              class="w-8 h-8 rounded-xl bg-emerald-100/80 text-emerald-700 flex items-center justify-center shrink-0"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                />
+              </svg>
+            </span>
+            <span>Beri Masukan / Saran</span>
+          </h3>
+          <button
+            type="button"
+            onclick="tutupModalSaran()"
+            class="w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center transition cursor-pointer"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <p class="text-xs text-slate-500 leading-relaxed mb-4">
+          Saran, kritik, atau kendala Anda sangat membantu pengembangan
+          GlowSmart Analyzer.
+        </p>
+
+        <!-- Wadah form (disembunyikan setelah teks saran disalin) -->
+        <div id="formSaranWrapper" class="space-y-3.5">
+          <div>
+            <label
+              for="kategoriSaran"
+              class="block text-xs font-bold text-slate-700 mb-1.5"
+              >Kategori Masukan</label
+            >
+            <div class="relative">
+              <select
+                id="kategoriSaran"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 appearance-none focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition"
+              >
+                <option value="" disabled selected>
+                  ~Pilih Kategori Masukan~
+                </option>
+                <option value="Tampilan / UI">Tampilan / UI</option>
+                <option value="Rekomendasi Produk">Rekomendasi Produk</option>
+                <option value="Bug / Error">Bug / Error</option>
+                <option value="Fitur">Fitur</option>
+              </select>
+              <div
+                class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-500"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="isiSaran"
+              class="block text-xs font-bold text-slate-700 mb-1.5"
+              >Saran / Masukan</label
+            >
+            <textarea
+              id="isiSaran"
+              rows="4"
+              maxlength="500"
+              oninput="updateCounterSaran()"
+              placeholder="Tulis saran, kritik, atau kendala yang Anda temukan di sini..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition resize-none"
+            ></textarea>
+            <div class="flex justify-end mt-1">
+              <span
+                id="counterSaran"
+                class="text-[11px] font-medium text-slate-400"
+                >0/500</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol aksi -->
+        <div class="mt-4 space-y-2.5">
+          <p
+            id="petunjukSalinSaran"
+            class="text-[11px] text-slate-500 text-center leading-snug"
+          >
+            Salin teks saran terlebih dahulu sebelum mengirim ke WhatsApp.
+          </p>
+
+          <button
+            id="btnSalinSaran"
+            type="button"
+            onclick="salinTeksSaran()"
+            class="w-full py-3 px-4 rounded-xl bg-white hover:bg-emerald-50 active:scale-[0.99] text-emerald-700 font-semibold text-xs border border-emerald-600 transition cursor-pointer"
+          >
+            Salin Teks Saran
+          </button>
+
+          <button
+            id="btnKirimWaSaran"
+            type="button"
+            onclick="kirimSaranViaWhatsApp()"
+            disabled
+            class="w-full py-3 px-4 rounded-xl bg-slate-200 text-slate-400 font-semibold text-xs cursor-not-allowed transition flex items-center justify-center gap-2"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+              />
+            </svg>
+            <span>Kirim via WhatsApp</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="tutupModalSaran()"
+          class="mt-5 w-full py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-emerald-200 transition cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <!-- POP-UP 6: Konfirmasi Keluar dari Aplikasi -->
+    <div
+      id="modalKeluar"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-[2px] px-4"
+      onclick="tutupModalJikaBackdrop(event, 'modalKeluar')"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-pop-in"
+        onclick="event.stopPropagation()"
+      >
+        <div
+          class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">Keluar dari Aplikasi?</h3>
+        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+          Sesi tampilan akan dikembalikan ke Beranda atau ditutup jika didukung
+          perangkat Anda.
+        </p>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            onclick="tutupModalKeluar()"
+            class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="button"
+            onclick="konfirmasiKeluarAplikasi()"
+            class="py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs shadow-sm transition cursor-pointer"
+          >
+            Ya, Keluar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST PEMBERITAHUAN SEDERHANA -->
+    <div
+      id="toastNotif"
+      class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-slate-900/95 text-white px-4 py-2.5 rounded-full shadow-lg text-xs font-medium transition-all"
+    >
+      <span
+        class="w-4 h-4 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px]"
+        >✔️</span
+      >
+      <span id="toastPesan">Riwayat berhasil dihapus</span>
+    </div>
+
+    <script>
+      const STORAGE_KEY = "glowsmart_riwayat_v1";
+      let indexAkanDihapus = null;
+      let toastTimer = null;
+
+      // Konfigurasi Bagikan & Masukan
+      const APP_SHARE_URL =
+        "https://drive.google.com/file/d/1q4F-uE_AyhSNXPtva1DH2J20peWrB__1/view?usp=drive_link"; // Isi tautan publik/unduhan jika sudah ada
+      const APK_INFO_TEXT =
+        "Hubungi pengembang (Ahmad Hadiq Siroja) untuk mendapatkan file APK aplikasi.";
+      const WA_FEEDBACK_NUMBER = "6283128599100";
+      let teksSaranSiapKirim = "";
+
+      function pindahHalaman(halaman) {
+        const pageBeranda = document.getElementById("pageBeranda");
+        const pageAnalisis = document.getElementById("pageAnalisis");
+        const pageRiwayat = document.getElementById("pageRiwayat");
+        const pagePengaturan = document.getElementById("pagePengaturan");
+
+        const navBeranda = document.getElementById("navBeranda");
+        const navAnalisis = document.getElementById("navAnalisis");
+        const navRiwayat = document.getElementById("navRiwayat");
+        const navPengaturan = document.getElementById("navPengaturan");
+
+        const aktifClass = [
+          "text-emerald-600",
+          "border-emerald-600",
+          "font-bold",
+        ];
+        const nonAktifClass = [
+          "text-slate-400",
+          "border-transparent",
+          "font-medium",
+        ];
+
+        pageBeranda.classList.add("hidden");
+        pageAnalisis.classList.add("hidden");
+        pageRiwayat.classList.add("hidden");
+        pagePengaturan.classList.add("hidden");
+
+        [navBeranda, navAnalisis, navRiwayat, navPengaturan].forEach((nav) => {
+          nav.classList.remove(...aktifClass);
+          nav.classList.add(...nonAktifClass);
+        });
+
+        if (halaman === "beranda") {
+          pageBeranda.classList.remove("hidden");
+          navBeranda.classList.remove(...nonAktifClass);
+          navBeranda.classList.add(...aktifClass);
+        } else if (halaman === "analisis") {
+          pageAnalisis.classList.remove("hidden");
+          navAnalisis.classList.remove(...nonAktifClass);
+          navAnalisis.classList.add(...aktifClass);
+        } else if (halaman === "riwayat") {
+          pageRiwayat.classList.remove("hidden");
+          navRiwayat.classList.remove(...nonAktifClass);
+          navRiwayat.classList.add(...aktifClass);
+        } else if (halaman === "pengaturan") {
+          pagePengaturan.classList.remove("hidden");
+          navPengaturan.classList.remove(...nonAktifClass);
+          navPengaturan.classList.add(...aktifClass);
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function formatWaktuSekarang() {
+        const now = new Date();
+        const bulan = [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "Mei",
+          "Jun",
+          "Jul",
+          "Agu",
+          "Sep",
+          "Okt",
+          "Nov",
+          "Des",
+        ];
+        const tgl = String(now.getDate()).padStart(2, "0");
+        const bln = bulan[now.getMonth()];
+        const thn = now.getFullYear();
+        const jam = String(now.getHours()).padStart(2, "0");
+        const mnt = String(now.getMinutes()).padStart(2, "0");
+        return `${tgl} ${bln} ${thn}, ${jam}.${mnt}`;
+      }
+
+      function ambilRiwayat() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function simpanRiwayatList(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function tampilkanToast(pesan) {
+        const toast = document.getElementById("toastNotif");
+        document.getElementById("toastPesan").textContent = pesan;
+        toast.classList.remove("hidden");
+        toast.classList.add("flex");
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+          toast.classList.remove("flex");
+        }, 2500);
+      }
+
+      // Logika Percabangan Lengkap: Gender + Tipe Kulit + Durasi Outdoor + Usia (Tanpa Harga)
+      function evaluasiKulit(gender, tipeKulit, durasiOutdoor, usia) {
+        let rekomendasiProduk = "";
+        let contohProduk = [];
+        let catatanDasar = "";
+
+        if (gender === "Laki-laki") {
+          if (tipeKulit === "Berminyak" && durasiOutdoor > 4.0) {
+            rekomendasiProduk =
+              "Paket Kontrol Minyak & Perlindungan Surya Pria";
+            contohProduk = [
+              "Pembersih Wajah: Kahf Oil and Acne Care Face Wash / Garnier Men Acno Fight Wasabi Foam",
+              "Pelindung Surya: Kahf Triple+ Protection Sunscreen Moisturizer / Nivea Men Protect & Moisture",
+            ];
+            catatanDasar =
+              "Bersihkan wajah secukupnya agar minyak berlebih dan sisa polusi terangkat tanpa membuat kulit terasa ketarik. Aplikasikan perlindungan matahari secara merata saat beraktivitas lama di luar ruangan.";
+          } else if (tipeKulit === "Berminyak" && durasiOutdoor <= 4.0) {
+            rekomendasiProduk = "Paket Pembersih Seimbang & Kontrol Sebum Pria";
+            contohProduk = [
+              "Pembersih Wajah: Kahf Skin Energizing and Brightening Face Wash / Garnier Men TurboLight Oil Control",
+              "Pelembap Ringan: Pelembap berbahan dasar gel ringan yang tidak lengket dan non-komedogenik",
+            ];
+            catatanDasar =
+              "Fokus menjaga kebersihan pori dan keseimbangan minyak saat banyak beraktivitas di dalam ruangan. Hindari mencuci muka terlalu sering agar kelenjar minyak tidak memproduksi sebum lebih banyak.";
+          } else if (tipeKulit === "Kering" || tipeKulit === "Sensitif") {
+            rekomendasiProduk = "Paket Hidrasi & Perawatan Lembut Pria";
+            contohProduk = [
+              "Pembersih Lembut: Kahf Skin Energizing and Brightening Face Wash / Cetaphil Gentle Skin Cleanser",
+              "Pelembap & Pelindung: Kahf Triple+ Protection Sunscreen Moisturizer / pelembap lembut tanpa alkohol tinggi maupun pewangi menyengat",
+            ];
+            catatanDasar =
+              "Prioritaskan kelembapan dan kenyamanan lapisan pelindung kulit. Pilih pembersih yang lembut dan hindari gesekan kasar saat mengeringkan wajah dengan handuk.";
+          } else {
+            rekomendasiProduk = "Paket Perawatan Dasar Harian Pria";
+            contohProduk = [
+              "Pembersih Harian: Kahf Skin Energizing and Brightening Face Wash / Nivea Men Extra Bright",
+              "Pelindung Harian: Kahf Triple+ Protection Sunscreen Moisturizer (terutama saat ada paparan sinar matahari)",
+            ];
+            catatanDasar =
+              "Pertahankan rutinitas dasar yang konsisten agar kondisi kulit tetap stabil. Sesuaikan perlindungan sinar matahari dengan tingkat paparan harian.";
+          }
+        } else {
+          if (tipeKulit === "Berminyak" && durasiOutdoor > 4.0) {
+            rekomendasiProduk =
+              "Paket Kontrol Minyak & Perlindungan UV Perempuan";
+            contohProduk = [
+              "Pembersih Wajah: Wardah Acnederm Pure Foaming Cleanser / Emina Ms. Pimple Acne Solution Face Wash",
+              "Sunscreen Gel: Wardah UV Shield Essential Gel Sunscreen / Skintific Light Serum Sunscreen",
+            ];
+            catatanDasar =
+              "Angkat minyak berlebih dan kotoran setelah beraktivitas luar ruangan dengan pembersih yang tetap menjaga keseimbangan kulit. Gunakan sunscreen bertekstur gel atau ringan agar tidak terasa berat di kulit berminyak.";
+          } else if (tipeKulit === "Berminyak" && durasiOutdoor <= 4.0) {
+            rekomendasiProduk =
+              "Paket Keseimbangan Minyak & Hidrasi Ringan Perempuan";
+            contohProduk = [
+              "Pembersih Wajah: Wardah Lightening Whip Facial Foam / Emina Bright Stuff Face Wash",
+              "Pelembap Gel: Wardah Hydra Rose Dewy Aqua Day Gel / pelembap gel ringan non-komedogenik",
+            ];
+            catatanDasar =
+              "Jaga hidrasi ringan agar kulit tidak dehidrasi meski berada di ruangan ber-AC atau tertutup. Pastikan produk yang dipakai tidak menyumbat pori.";
+          } else if (tipeKulit === "Kering" || tipeKulit === "Sensitif") {
+            rekomendasiProduk =
+              "Paket Hidrasi & Penguat Skin Barrier Perempuan";
+            contohProduk = [
+              "Pembersih Lembut: Wardah Hydra Rose Gel to Foam Cleanser / Cetaphil Gentle Skin Cleanser",
+              "Pelembap Barrier: Skintific 5X Ceramide Barrier Moisture Gel / Wardah Hydra Rose Moisturizer",
+            ];
+            catatanDasar =
+              "Fokus menenangkan kulit dan menjaga kelembapan lapisan pelindung kulit. Hindari bahan aktif yang terlalu kuat atau produk yang memicu rasa perih dan kemerahan.";
+          } else {
+            rekomendasiProduk = "Paket Perawatan Dasar Harian Perempuan";
+            contohProduk = [
+              "Pembersih Harian: Wardah Lightening Gentle Wash / Emina Bright Stuff Face Wash",
+              "Pelindung & Pelembap: Wardah UV Shield Aqua Fresh Essence / pelembap harian ringan",
+            ];
+            catatanDasar =
+              "Jaga rutinitas pembersihan dan hidrasi dasar secara teratur. Perbanyak minum air putih serta cukup tidur untuk membantu menjaga kesegaran kulit.";
+          }
+        }
+
+        // Penambahan Catatan Berdasarkan Kelompok Usia
+        let catatanUsia = "";
+        if (usia < 18) {
+          catatanUsia =
+            "Untuk usia remaja, utamakan perawatan dasar yang lembut dan hindari produk dengan bahan aktif keras atau eksfoliasi berlebihan.";
+        } else if (usia >= 18 && usia < 30) {
+          catatanUsia =
+            "Pada usia ini, konsistensi membersihkan wajah setelah beraktivitas dan memakai pelindung matahari membantu menjaga kondisi kulit tetap terawat.";
+        } else {
+          catatanUsia =
+            "Perhatikan kebutuhan kelembapan yang lebih konsisten agar kulit tetap terasa kenyal dan tidak mudah kering.";
+        }
+
+        const catatanKhusus = `${catatanDasar} ${catatanUsia}`;
+        return { rekomendasiProduk, contohProduk, catatanKhusus };
+      }
+
+      function renderProdukList(elementId, produkArray) {
+        const listEl = document.getElementById(elementId);
+        if (!produkArray || produkArray.length === 0) {
+          listEl.innerHTML =
+            "<li>Sesuaikan dengan rangkaian pembersih dan pelindung harian yang aman untuk kulit.</li>";
+          return;
+        }
+        listEl.innerHTML = produkArray
+          .map((item) => `<li>${escapeHtml(item)}</li>`)
+          .join("");
+      }
+
+      function renderRiwayat() {
+        const list = ambilRiwayat();
+        const container = document.getElementById("riwayatList");
+        const btnHapusSemua = document.getElementById("btnHapusSemua");
+        const jumlahBeranda = document.getElementById("jumlahRiwayatBeranda");
+
+        if (jumlahBeranda) jumlahBeranda.textContent = list.length;
+
+        if (list.length === 0) {
+          btnHapusSemua.classList.add("hidden");
+          container.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200">
+                        <p class="text-xs font-medium text-slate-400">Belum ada riwayat analisis kulit.</p>
+                    </div>
+                `;
+          return;
+        }
+
+        btnHapusSemua.classList.remove("hidden");
+        container.innerHTML = list
+          .map((item, index) => {
+            const genderBadge = item.gender
+              ? ` • ${escapeHtml(item.gender)}`
+              : "";
+            return `
+                <div onclick="bukaModalDetail(${index})"
+                    class="group p-4 rounded-2xl bg-slate-50/90 hover:bg-emerald-50/70 active:scale-[0.99] border border-slate-100 hover:border-emerald-200 transition cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                        <h4 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(
+                          item.nama
+                        )}</h4>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100/80 text-emerald-700 text-[11px] font-bold">
+                                ${escapeHtml(item.tipeKulit)}
+                            </span>
+                            <button type="button" onclick="bukaModalHapusItem(event, ${index})" title="Hapus riwayat ini"
+                                class="w-7 h-7 rounded-full bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/80 hover:border-rose-200 flex items-center justify-center transition cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 mt-1.5 truncate">${escapeHtml(
+                      item.rekomendasi
+                    )}</p>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400 mt-2.5 pt-2 border-t border-slate-200/60">
+                        <span>Outdoor: ${
+                          item.durasi
+                        } jam${genderBadge} • ${escapeHtml(item.waktu)}</span>
+                        <span class="font-semibold text-emerald-600 group-hover:translate-x-0.5 transition"></span>
+                    </div>
+                </div>
+            `;
+          })
+          .join("");
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      // Submit Form
+      document
+        .getElementById("glowForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const nama = document.getElementById("namaPengguna").value.trim();
+          const usia = parseInt(
+            document.getElementById("usiaPengguna").value,
+            10
+          );
+          const gender = document.getElementById("genderPengguna").value;
+          const tipeKulit = document.getElementById("tipeKulit").value;
+          const durasi = parseFloat(
+            document.getElementById("durasiOutdoor").value
+          );
+
+          if (!nama || isNaN(usia) || !gender || !tipeKulit || isNaN(durasi))
+            return;
+
+          const hasil = evaluasiKulit(gender, tipeKulit, durasi, usia);
+          const waktu = formatWaktuSekarang();
+
+          const dataBaru = {
+            nama,
+            usia,
+            gender,
+            tipeKulit,
+            durasi,
+            rekomendasi: hasil.rekomendasiProduk,
+            contohProduk: hasil.contohProduk,
+            catatan: hasil.catatanKhusus,
+            waktu,
+          };
+
+          // Simpan ke LocalStorage
+          const riwayat = ambilRiwayat();
+          riwayat.unshift(dataBaru);
+          simpanRiwayatList(riwayat);
+          renderRiwayat();
+
+          // Isi kartu hasil
+          document.getElementById("resWaktu").textContent = waktu;
+          document.getElementById(
+            "resNamaUsia"
+          ).textContent = `${nama} (${usia} Thn)`;
+          document.getElementById(
+            "resSubInfo"
+          ).textContent = `Gender: ${gender} | Kulit: ${tipeKulit} | Outdoor: ${durasi} Jam`;
+          document.getElementById("resRekomendasi").textContent =
+            hasil.rekomendasiProduk;
+          renderProdukList("resProdukList", hasil.contohProduk);
+          document.getElementById("resCatatan").textContent =
+            hasil.catatanKhusus;
+
+          // Sembunyikan formulir & tampilkan kartu hasil
+          document.getElementById("formSection").classList.add("hidden");
+          document.getElementById("resultSection").classList.remove("hidden");
+
+          // Tampilkan Pop-Up Pemberitahuan Selesai
+          const modalSelesai = document.getElementById("modalSelesai");
+          modalSelesai.classList.remove("hidden");
+          modalSelesai.classList.add("flex");
+        });
+
+      function tutupModalSelesai() {
+        const modalSelesai = document.getElementById("modalSelesai");
+        modalSelesai.classList.add("hidden");
+        modalSelesai.classList.remove("flex");
+
+        window.scrollTo({
+          top: 0,
+          behavior: "instant",
+        });
+      }
+
+      function resetUntukAnalisisUlang() {
+        document.getElementById("glowForm").reset();
+        document.getElementById("resultSection").classList.add("hidden");
+        document.getElementById("formSection").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function bukaModalDetail(index) {
+        const list = ambilRiwayat();
+        const item = list[index];
+        if (!item) return;
+
+        document.getElementById("detNama").textContent = item.nama;
+        document.getElementById("detUsiaGender").textContent = item.gender
+          ? `${item.usia} Thn • ${item.gender}`
+          : `${item.usia} Thn`;
+        document.getElementById("detKulit").textContent = item.tipeKulit;
+        document.getElementById(
+          "detOutdoor"
+        ).textContent = `${item.durasi} Jam/Hari`;
+        document.getElementById(
+          "detWaktu"
+        ).textContent = `Dianalisis pada: ${item.waktu}`;
+        document.getElementById("detRekomendasi").textContent =
+          item.rekomendasi;
+        renderProdukList("detProdukList", item.contohProduk);
+        document.getElementById("detCatatan").textContent = item.catatan;
+
+        const modalDetail = document.getElementById("modalDetail");
+        modalDetail.classList.remove("hidden");
+        modalDetail.classList.add("flex");
+      }
+
+      function tutupModalDetail() {
+        const modalDetail = document.getElementById("modalDetail");
+        modalDetail.classList.add("hidden");
+        modalDetail.classList.remove("flex");
+      }
+
+      // Hapus Satu Item Riwayat
+      function bukaModalHapusItem(event, index) {
+        event.stopPropagation();
+        const list = ambilRiwayat();
+        const item = list[index];
+        if (!item) return;
+
+        indexAkanDihapus = index;
+        document.getElementById(
+          "hapusItemDeskripsi"
+        ).textContent = `Riwayat atas nama "${item.nama}" (${item.tipeKulit}) akan dihapus secara permanen.`;
+
+        const modal = document.getElementById("modalHapusItem");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function tutupModalHapusItem() {
+        indexAkanDihapus = null;
+        const modal = document.getElementById("modalHapusItem");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function konfirmasiHapusItem() {
+        if (indexAkanDihapus !== null) {
+          const list = ambilRiwayat();
+          list.splice(indexAkanDihapus, 1);
+          simpanRiwayatList(list);
+          renderRiwayat();
+          tampilkanToast("Riwayat berhasil dihapus");
+        }
+        tutupModalHapusItem();
+      }
+
+      // Hapus Semua Riwayat
+      function bukaModalHapusSemua() {
+        const modal = document.getElementById("modalHapusSemua");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function tutupModalHapusSemua() {
+        const modal = document.getElementById("modalHapusSemua");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function konfirmasiHapusSemua() {
+        localStorage.removeItem(STORAGE_KEY);
+        renderRiwayat();
+        tutupModalHapusSemua();
+        tampilkanToast("Semua riwayat berhasil dihapus");
+      }
+
+      function tutupModalJikaBackdrop(event, modalId) {
+        if (event.target.id === modalId) {
+          const modal = document.getElementById(modalId);
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+          if (modalId === "modalHapusItem") indexAkanDihapus = null;
+        }
+      }
+
+      function ambilTautanAplikasi() {
+        return APP_SHARE_URL.trim();
+      }
+
+      function buatTeksBagikanLengkap() {
+        const ajakan =
+          "Coba GlowSmart Analyzer untuk analisis tipe kulit wajah dan rekomendasi skincare harian.";
+        const tautan = ambilTautanAplikasi();
+
+        if (!tautan) {
+          return `${ajakan} ${APK_INFO_TEXT}`.trim();
+        }
+
+        return `${ajakan} Unduh/akses di: ${tautan}`;
+      }
+
+      // Helper penyalinan aman untuk browser & WebView (.apk)
+      async function salinKeClipboardAman(teks) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(teks);
+            return true;
+          } catch (e) {
+            // Lanjut ke metode fallback di bawah jika dibatasi WebView
+          }
+        }
+
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = teks;
+          textarea.setAttribute("readonly", "");
+          textarea.style.position = "fixed";
+          textarea.style.top = "-9999px";
+          textarea.style.left = "-9999px";
+          document.body.appendChild(textarea);
+          textarea.select();
+          textarea.setSelectionRange(0, textarea.value.length);
+          const berhasil = document.execCommand("copy");
+          document.body.removeChild(textarea);
+          return Boolean(berhasil);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function bukaModalBagikan() {
+        const inputPratinjau = document.getElementById("teksPratinjauBagikan");
+        if (inputPratinjau) {
+          inputPratinjau.value = ambilTautanAplikasi() || APK_INFO_TEXT;
+        }
+
+        const modal = document.getElementById("modalBagikan");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function tutupModalBagikan() {
+        const modal = document.getElementById("modalBagikan");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      async function salinTeksBagikan() {
+        const teksLengkap = buatTeksBagikanLengkap();
+        const tersalin = await salinKeClipboardAman(teksLengkap);
+
+        if (tersalin) {
+          tampilkanToast("Ajakan & tautan berhasil disalin");
+        } else {
+          tampilkanToast("Gagal menyalin otomatis, salin tautan secara manual");
+        }
+      }
+
+      async function bagikanViaPerangkat() {
+        const teksLengkap = buatTeksBagikanLengkap();
+        const dataBagikan = {
+          title: "GlowSmart Analyzer",
+          text: teksLengkap,
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(dataBagikan);
+            return;
+          } catch (e) {
+            if (e && e.name === "AbortError") return;
+          }
+        }
+
+        const tersalin = await salinKeClipboardAman(teksLengkap);
+        if (tersalin) {
+          tampilkanToast(
+            "Teks ajakan & info APK disalin. Tempel di WhatsApp atau aplikasi lain."
+          );
+        } else {
+          tampilkanToast("Gagal membuka menu bagikan.");
+        }
+      }
+      function updateCounterSaran() {
+        const textarea = document.getElementById("isiSaran");
+        const counter = document.getElementById("counterSaran");
+        if (!textarea || !counter) return;
+        counter.textContent = `${textarea.value.length}/500`;
+      }
+
+      function aturStatusTombolWaSaran(aktif) {
+        const btnWa = document.getElementById("btnKirimWaSaran");
+        if (!btnWa) return;
+
+        btnWa.disabled = !aktif;
+        if (aktif) {
+          btnWa.classList.remove(
+            "bg-slate-200",
+            "text-slate-400",
+            "cursor-not-allowed"
+          );
+          btnWa.classList.add(
+            "bg-emerald-600",
+            "hover:bg-emerald-700",
+            "active:scale-[0.99]",
+            "text-white",
+            "shadow-md",
+            "shadow-emerald-200",
+            "cursor-pointer"
+          );
+        } else {
+          btnWa.classList.remove(
+            "bg-emerald-600",
+            "hover:bg-emerald-700",
+            "active:scale-[0.99]",
+            "text-white",
+            "shadow-md",
+            "shadow-emerald-200",
+            "cursor-pointer"
+          );
+          btnWa.classList.add(
+            "bg-slate-200",
+            "text-slate-400",
+            "cursor-not-allowed"
+          );
+        }
+      }
+
+      function resetModalSaranKeAwal() {
+        teksSaranSiapKirim = "";
+
+        const wrapperForm = document.getElementById("formSaranWrapper");
+        const petunjukSalin = document.getElementById("petunjukSalinSaran");
+        const selectKategori = document.getElementById("kategoriSaran");
+        const textareaSaran = document.getElementById("isiSaran");
+        const btnSalin = document.getElementById("btnSalinSaran");
+
+        if (wrapperForm) wrapperForm.classList.remove("hidden");
+        if (petunjukSalin) petunjukSalin.classList.remove("hidden");
+        if (selectKategori) selectKategori.value = "";
+        if (textareaSaran) textareaSaran.value = "";
+        if (btnSalin) btnSalin.textContent = "Salin Teks Saran";
+
+        updateCounterSaran();
+        aturStatusTombolWaSaran(false);
+      }
+
+      async function salinTeksSaran() {
+        const wrapperForm = document.getElementById("formSaranWrapper");
+        const petunjukSalin = document.getElementById("petunjukSalinSaran");
+        const formMasihTerlihat =
+          wrapperForm && !wrapperForm.classList.contains("hidden");
+
+        if (formMasihTerlihat) {
+          const selectKategori = document.getElementById("kategoriSaran");
+          const textareaSaran = document.getElementById("isiSaran");
+
+          const kategori = selectKategori ? selectKategori.value.trim() : "";
+          const isi = textareaSaran ? textareaSaran.value.trim() : "";
+
+          if (!kategori) {
+            tampilkanToast("Pilih kategori masukan terlebih dahulu");
+            return;
+          }
+          if (!isi) {
+            tampilkanToast("Tuliskan saran atau masukan terlebih dahulu");
+            return;
+          }
+
+          teksSaranSiapKirim = [
+            "Halo, saya ingin memberikan masukan untuk aplikasi GlowSmart Analyzer:",
+            `- Kategori: ${kategori}`,
+            `- Saran: ${isi}`,
+          ].join("\n");
+        }
+
+        if (!teksSaranSiapKirim) {
+          tampilkanToast("Tidak ada teks saran untuk disalin");
+          return;
+        }
+
+        const tersalin = await salinKeClipboardAman(teksSaranSiapKirim);
+        if (!tersalin) {
+          tampilkanToast("Gagal menyalin teks saran");
+          return;
+        }
+
+        if (wrapperForm) wrapperForm.classList.add("hidden");
+        if (petunjukSalin) petunjukSalin.classList.add("hidden");
+
+        const selectKategori = document.getElementById("kategoriSaran");
+        const textareaSaran = document.getElementById("isiSaran");
+        if (selectKategori) selectKategori.value = "";
+        if (textareaSaran) textareaSaran.value = "";
+        updateCounterSaran();
+
+        const btnSalin = document.getElementById("btnSalinSaran");
+        if (btnSalin) btnSalin.textContent = "Salin Ulang Teks Saran";
+
+        aturStatusTombolWaSaran(true);
+        tampilkanToast("Teks saran berhasil disalin");
+      }
+
+      function bukaModalSaran() {
+        resetModalSaranKeAwal();
+        const modal = document.getElementById("modalSaran");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function tutupModalSaran() {
+        const modal = document.getElementById("modalSaran");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function kirimSaranViaWhatsApp() {
+        if (!teksSaranSiapKirim) {
+          tampilkanToast(
+            "Salin teks saran terlebih dahulu sebelum mengirim via WhatsApp"
+          );
+          return;
+        }
+
+        const nomorBersih = WA_FEEDBACK_NUMBER.replace(/\D/g, "");
+        const pesanTerencode = encodeURIComponent(teksSaranSiapKirim);
+        const urlWa = `https://wa.me/${nomorBersih}?text=${pesanTerencode}`;
+
+        // Modal dibiarkan tetap terbuka sesuai kesepakatan
+        window.open(urlWa, "_blank", "noopener,noreferrer");
+      }
+
+      function bukaModalInfo(jenis) {
+        const judulEl = document.getElementById("infoJudul");
+        const isiEl = document.getElementById("infoIsi");
+
+        if (jenis === "profil") {
+          judulEl.textContent = "Profil Aplikasi";
+          isiEl.innerHTML = `
+                    <p class="text-sm font-bold text-slate-900">GlowSmart Analyzer</p>
+                    <p><span class="font-semibold text-slate-800">Versi:</span> v1.0 Web App</p>
+                    <p><span class="font-semibold text-slate-800">Keperluan:</span> Tugas UTS Pemrograman Dasar UIN Salatiga 2026</p>
+                    <p>Aplikasi berbasis web responsif untuk membantu analisis tipe kulit wajah dan memberikan rekomendasi perawatan kulit yang sesuai dengan profil pengguna.</p>
+                `;
+        } else if (jenis === "tentang") {
+          judulEl.textContent = "Tentang Kami";
+          isiEl.innerHTML = `
+                    <p>GlowSmart Analyzer dikembangkan sebagai proyek pembelajaran pemrograman dasar dengan fokus pada antarmuka yang rapi serta alur rekomendasi yang terstruktur.</p>
+                    <p>Rekomendasi disusun berdasarkan kombinasi jenis kelamin, tipe kulit (Berminyak, Kering, Sensitif, Normal), usia, dan durasi aktivitas luar ruangan.</p>
+                `;
+        } else if (jenis === "privasi") {
+          judulEl.textContent = "Kebijakan Privasi";
+          isiEl.innerHTML = `
+                    <p>Seluruh data yang Anda masukkan, termasuk nama, usia, jenis kelamin, tipe kulit, durasi aktivitas luar ruangan, dan riwayat analisis, disimpan secara lokal di perangkat Anda melalui <span class="font-semibold text-slate-800">localStorage</span>.</p>
+                    <p>• Tidak ada data yang dikirim ke server eksternal.</p>
+                    <p>• Anda dapat menghapus riwayat kapan saja melalui menu <span class="font-semibold text-slate-800">Riwayat</span>.</p>
+                `;
+        } else if (jenis === "saran") {
+          judulEl.textContent = "Beri Masukan / Saran";
+          isiEl.innerHTML = `
+                    <p>Punya masukan terkait tampilan, alur navigasi, atau rekomendasi perawatan kulit di GlowSmart Analyzer?</p>
+                    <p>Catat ide pengembangan atau perbaikan fitur yang ingin ditambahkan pada tahap berikutnya agar aplikasi semakin nyaman digunakan.</p>
+                `;
+        }
+
+        const modal = document.getElementById("modalInfoPengaturan");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function tutupModalInfo() {
+        const modal = document.getElementById("modalInfoPengaturan");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      async function bagikanAplikasi() {
+        const dataBagikan = {
+          title: "GlowSmart Analyzer",
+          text: "Coba GlowSmart Analyzer untuk analisis tipe kulit wajah dan rekomendasi skincare harian.",
+          url: window.location.href,
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(dataBagikan);
+            return;
+          } catch (e) {
+            if (e && e.name === "AbortError") return;
+          }
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            tampilkanToast("Tautan aplikasi berhasil disalin");
+            return;
+          } catch (e) {}
+        }
+
+        tampilkanToast("Salin tautan dari bilah alamat browser");
+      }
+
+      function bukaModalKeluar() {
+        const modal = document.getElementById("modalKeluar");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function tutupModalKeluar() {
+        const modal = document.getElementById("modalKeluar");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function konfirmasiKeluarAplikasi() {
+        tutupModalKeluar();
+        pindahHalaman("beranda");
+        tampilkanToast("Kembali ke halaman Beranda");
+        try {
+          window.close();
+        } catch (e) {}
+      }
+
+      // Inisialisasi saat halaman dimuat
+      renderRiwayat();
+    </script>
+  </body>
+</html>
